@@ -78,6 +78,8 @@ body.pfs-on { overflow: hidden; }
 .pill.play:hover { filter: brightness(1.1); background: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .card, .planet::after { transition: none; } }
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3G743C5NF5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-3G743C5NF5");</script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -227,6 +229,7 @@ body.pfs-on { overflow: hidden; }
 
   var HEAD = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>';
   function openGame(m) {
+    try{gtag('event','game_open',{game_id:m.id,game_name:m.name})}catch(e){}
     current = m; sky.pause(); orrStop();
     $('#menu').hidden = true; $('#player').hidden = false; $('#now').textContent = m.name;
     $('#frame').style.setProperty('--glow', m.c2); fr.title = m.name;
