@@ -144,7 +144,8 @@ body.pfs-on { overflow: hidden; }
   var $ = function (s) { return document.querySelector(s); };
   var grid = $('#grid'), fr = $('#fr'), current = null;
 
-  META.forEach(function (m) {
+  /* list view shows the newest games first; META is kept oldest to newest for the orbit view */
+  META.slice().reverse().forEach(function (m) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.style.setProperty('--c1', m.c1); b.style.setProperty('--c2', m.c2);
     b.innerHTML = '<span class="planet"><svg viewBox="0 0 24 24" aria-hidden="true">' + m.g + '</svg></span><p class="tag"></p><h2></h2><p class="desc"></p><span class="go">Play</span>';
     b.querySelector('.tag').textContent = m.tag; b.querySelector('h2').textContent = m.name; b.querySelector('.desc').textContent = m.d;
